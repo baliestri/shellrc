@@ -38,6 +38,11 @@ if [[ -z "${DOTNET_ROOT:-}" ]]; then
   unset _dotnet_dir
 fi
 
+# Resolve ANDROID_SDK_ROOT from an existing installation if not already set.
+if [[ -z "${ANDROID_SDK_ROOT:-}" && -d "${HOME}/.android/SDK" ]]; then
+  export ANDROID_SDK_ROOT="${HOME}/.android/SDK"
+fi
+
 for _dir in \
   "${HOME}/.local/bin" \
   "${HOME}/.local/sbin" \
