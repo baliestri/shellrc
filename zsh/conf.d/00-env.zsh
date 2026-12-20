@@ -42,6 +42,9 @@ fi
 if [[ -z "${ANDROID_SDK_ROOT:-}" && -d "${HOME}/.android/SDK" ]]; then
   export ANDROID_SDK_ROOT="${HOME}/.android/SDK"
 fi
+if [[ -n "${ANDROID_SDK_ROOT:-}" && -z "${ANDROID_HOME:-}" ]]; then
+  export ANDROID_HOME="${ANDROID_SDK_ROOT}"
+fi
 
 for _dir in \
   "${HOME}/.local/bin" \
