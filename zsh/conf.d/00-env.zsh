@@ -48,7 +48,9 @@ for _dir in \
   "${HOME}/.local/sbin" \
   "${HOME}/.local/share/pnpm" \
   "${DOTNET_ROOT:-}" \
-  "${HOME}/.dotnet/tools"; do
+  "${HOME}/.dotnet/tools" \
+  "${ANDROID_SDK_ROOT:+${ANDROID_SDK_ROOT}/cmdline-tools/tools/bin}" \
+  "${ANDROID_SDK_ROOT:+${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin}"; do
   [[ -n "${_dir}" && -d "${_dir}" ]] && path=("${_dir}" $path)
 done
 unset _dir
