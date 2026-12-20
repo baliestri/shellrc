@@ -12,3 +12,7 @@ alias rcat='command cat'
 if (( $+commands[rg] )); then
   alias grep='rg'
 fi
+
+if (( $+commands[hx] )); then
+  alias vim='hx'
+fi
