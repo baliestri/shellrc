@@ -87,4 +87,5 @@ fi
 (( $+commands[podman-compose] )) && export PODMAN_COMPOSE_WARNING_LOGS=false
 
 export CLICOLOR=1
+export COLORTERM="truecolor"
 export BLOCK_SIZE="human-readable"
